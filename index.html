@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>音楽ゲーム課題曲管理</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Rhythm Game Task Manager</p>
+      <h1>音楽ゲーム課題曲管理</h1>
+      <p class="lead">課題曲・難易度・現在スコア・ワンポイントメモをまとめて確認できます。</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar" aria-label="絞り込み">
+      <label class="search-box">
+        <span>曲名検索</span>
+        <input id="searchInput" type="search" placeholder="例：雷切、Evans、14.8..." />
+      </label>
+
+      <label class="select-box">
+        <span>難易度</span>
+        <select id="difficultyFilter">
+          <option value="all">すべて</option>
+        </select>
+      </label>
+
+      <label class="select-box">
+        <span>並び順</span>
+        <select id="sortSelect">
+          <option value="difficulty-desc">難易度が高い順</option>
+          <option value="title-asc">曲名 A→Z</option>
+          <option value="score-desc">スコアが高い順</option>
+          <option value="score-asc">スコアが低い順</option>
+        </select>
+      </label>
+
+      <label class="select-box">
+        <span>表示モード</span>
+        <select id="displayModeSelect">
+          <option value="all">全曲表示する</option>
+          <option value="hide-sss">SSSをとった曲は一覧から消去する</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="summary" id="summary"></section>
+
+    <section class="song-grid" id="songGrid" aria-live="polite"></section>
+  </main>
+
+  <template id="songCardTemplate">
+    <article class="song-card">
+      <div class="thumb-wrap">
+        <img class="thumb" alt="" loading="lazy" />
+        <div class="thumb-fallback">NO IMAGE</div>
+      </div>
+
+      <div class="song-content">
+        <div class="song-topline">
+          <span class="difficulty"></span>
+          <span class="score-label">現在スコア</span>
+        </div>
+
+        <h2 class="song-title"></h2>
+
+        <label class="score-box">
+          <input class="score-input" type="number" inputmode="numeric" min="0" max="1010000" step="1" />
+        </label>
+
+        <p class="memo"></p>
+      </div>
+    </article>
+  </template>
+
+  <script src="main.js"></script>
+</body>
+</html>
